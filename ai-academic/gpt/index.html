@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GPT 学术每日简报 · 2026-12-08</title>
-<link rel="canonical" href="https://daily-ai-2o3.pages.dev/ai-academic/gpt/2026-12-08/">
+<title>GPT 学术每日简报 · 2026-12-09</title>
+<link rel="canonical" href="https://daily-ai-2o3.pages.dev/ai-academic/gpt/2026-12-09/">
 <style>
   :root{
     --ink:#1d3a6e;
@@ -256,7 +256,7 @@
       <span class="nav-brand-mark">AI</span>
       <div class="nav-brand-text">
         <span class="title">GPT 学术每日简报</span>
-        <span class="date">2026-12-08</span>
+        <span class="date">2026-12-09</span>
       </div>
     </div>
     <div class="nav-actions">
@@ -266,13 +266,13 @@
   </div>
 </nav>
 <div class="container">
-<header class="masthead"><div class="brand">GPT 学术每日简报<small>GLOBAL AI · ACADEMIC DAILY BRIEF</small></div><div class="meta"><div><strong>2026-12-08</strong> · 周二</div><div>数据截止：08:22（Asia/Shanghai）</div><div>6 个主题 · 1 篇研究</div></div></header>
-<p class="toc-sub">本期聚焦模型研发自动化评测，区分单项达标、完整训练流程与可复现性边界。</p>
+<header class="masthead"><div class="brand">GPT 学术每日简报<small>GLOBAL AI · ACADEMIC DAILY BRIEF</small></div><div class="meta"><div><strong>2026-12-09</strong> · 周三</div><div>数据截止：08:14（Asia/Shanghai）</div><div>6 个主题 · 1 篇研究</div></div></header>
+<p class="toc-sub">本期聚焦框架内强化学习适配，区分成功率、时间预算与可复现性边界。</p>
 <section class="exec"><h2>📌 今日四项研究信号</h2><ol>
-<li><span class="num">1</span><div class="body"><span class="label sci">研究任务</span><b>29项任务覆盖模型研发。</b> 一台八卡节点承担真实训练与部署工作，评价交付物而非文字答案。</div></li>
-<li><span class="num">2</span><div class="body"><span class="label acc">统计口径</span><b>3.4%只代表单任务达标。</b> 最佳模型在58次试验中达标2次；连续得分排名与达标率排名不同。</div></li>
-<li><span class="num">3</span><div class="body"><span class="label cap">流程依赖</span><b>五阶段链检查累积影响。</b> 七种智能体中五种训练出可用聊天模型，但这些模型仍未完成终端任务评测。</div></li>
-<li><span class="num">4</span><div class="body"><span class="label reg">复现边界</span><b>开放代码仍需固定实验条件。</b> 参考门槛会变动；单节点、公开方法与有限重复次数约束结论外推。</div></li>
+<li><span class="num">1</span><div class="body"><span class="label sci">方法</span><b>在实际运行框架内训练适配器。</b>冻结基础权重，通过可验证任务和异步 GRPO 更新 LoRA；任务难度和执行环境都会影响学习信号。</div></li>
+<li><span class="num">2</span><div class="body"><span class="label acc">评测</span><b>70.8% 是 pass@3。</b>Pi 的 89 道任务每题尝试三次、每次限时一小时；不能与单次成功率直接比较。</div></li>
+<li><span class="num">3</span><div class="body"><span class="label cap">边界</span><b>更多时间和不同推理强度会改变结论。</b>四小时下基础模型追上；Qwen4 的部分预算优势也可由降低基础模型推理强度获得。</div></li>
+<li><span class="num">4</span><div class="body"><span class="label reg">复现</span><b>公开配方仍需核对运行条件。</b>HF Jobs 预设标为未按原样运行，硬件分配及学习率口径存在差异；没有独立复现实验。</div></li>
 </ol></section><div class="toc">
 <div class="toc-card"><div class="head"><span class="n">1</span><span class="icon">🧬</span><span class="t">AI for Science</span></div><ul>
 <li>本期无通过核验的新条目</li>
@@ -284,7 +284,7 @@
 <li>本期无通过核验的新条目</li>
 </ul></div>
 <div class="toc-card"><div class="head"><span class="n">4</span><span class="icon">⚙️</span><span class="t">训练推理与研究系统</span></div><ul>
-<li><a href="#c-4-1">Mini-Frontier-Lab：把语言模型研发变成29项可执行研究任务</a></li>
+<li><a href="#c-4-1">Harness Adapters：效率收益取决于时限与推理强度</a></li>
 </ul></div>
 <div class="toc-card"><div class="head"><span class="n">5</span><span class="icon">🔍</span><span class="t">评测、安全与可解释性</span></div><ul>
 <li>本期无通过核验的新条目</li>
@@ -303,16 +303,15 @@
 <p>本期无通过核验的新条目。</p>
 </section>
 <section class="theme-block" id="t4"><div class="theme"><h2>⚙️ 主题 4 · 训练推理与研究系统</h2><div class="scope"><b>覆盖：</b>训练方法 · 推理效率 · 研究系统</div></div>
-<div class="card" id="c-4-1"><div class="card-head"><div class="card-title">Mini-Frontier-Lab：把语言模型研发变成29项可执行研究任务</div><span class="tag tag-ink">研究技术报告</span></div><div class="sub-tags">
+<div class="card" id="c-4-1"><div class="card-head"><div class="card-title">Harness Adapters：效率收益取决于时限与推理强度</div><span class="tag tag-ink">研究实验更新</span></div><div class="sub-tags">
 <span class="sub-tag">学术成果</span>
-<span class="sub-tag">研究自动化</span>
-<span class="sub-tag">八卡实验</span>
-<span class="sub-tag">开放基准</span>
-<span class="sub-tag">2026-12-06 代码公开；技术报告标注2026年12月</span>
-</div><div class="perspective"><div><span class="p-label">研究贡献</span>Meta与高校团队将预训练、后训练、对齐和部署组织为29项开放任务，每项使用8张H100或H200、限时3—14小时，并由独立容器评判交付结果。另以五阶段、54小时流程串联随机初始化到聊天模型，检查上游决策如何影响下游能力。参考门槛来自额外时间和专家提示下找到、经回放验证的配方，不能视作同预算的人类基线。</div><div><span class="p-label">证据与局限</span>作者评估8种模型、每任务2次，共464次试验；最高达标率为2/58，即3.4%，最高连续分数为0.437，前六名区间重叠。完整流程中5种智能体产出可用聊天模型，但所训练模型的2055次终端任务尝试均未成功。单节点无法覆盖集群故障，公开方法可能已被模型见过；代码为MIT许可，复跑仍需模型、数据与GPU环境，本刊未独立复现。</div></div><p class="card-desc">首次代码提交为北京时间12月6日11:14，处于本次48小时窗口；报告仅标注月份。达标按参考门槛的一倍标准差容差计算，连续分数衡量从起点到门槛的进展。门槛会更新，比较时须固定版本、硬件与预算；3.4%不能解释为完整研发流程成功率。</p><div class="links"><span class="links-title">参考原文与研究资源：</span><ul>
-<li><span class="src src-primary">一手</span> <a href="https://mini-frontier-lab.ai/paper/mini-frontier-lab.pdf" target="_blank" rel="noopener">原始技术报告（PDF）</a></li>
-<li><span class="src src-primary">一手</span> <a href="https://github.com/facebookresearch/Mini-Frontier-Lab" target="_blank" rel="noopener">作者代码与29项任务</a></li>
-<li><span class="src src-primary">一手</span> <a href="https://github.com/facebookresearch/Mini-Frontier-Lab/raw/refs/heads/main/docs/running.md" target="_blank" rel="noopener">运行、参考解与评分说明</a></li>
+<span class="sub-tag">LoRA</span>
+<span class="sub-tag">异步 GRPO</span>
+<span class="sub-tag">智能体评测</span>
+<span class="sub-tag">研究更新 2026-12-07（日精度）</span>
+</div><div class="perspective"><div><span class="p-label">研究贡献</span>Hugging Face 更新六种智能体运行框架内的适配实验：冻结 Inkling 2 Mini，以异步 GRPO 训练 LoRA，并按任务成败和工具调用成本给予奖励。Pi 在相同 high 推理强度、每次一小时时限下，对 89 道 Terminal-Bench 2.1 任务的三次至少一次成功率从 56.2% 升至 70.8%；这是作者实验，不能等同单次正确率。</div><div><span class="p-label">证据与局限</span>时限放宽至四小时，基础模型成功率追至相近水平；适配器在共同解出任务上仍节省 38% 输出词元、22% 工具调用。Qwen4 的 xhigh 适配器在固定词元预算下的优势，可被基础模型降低推理强度抵消。模型、数据引用与脚本公开，但配方页注明 HF Jobs 预设尚未按原样运行，训练硬件配置也与发布实验不同。</div></div><p class="card-desc">本期收录 12 月 7 日的实验更新，区别于 11 月的适配器发布。复现时须固定框架、时限、推理强度和统计口径；配方的学习率为 2e-5，而文中消融为 1e-5，不能视为同一设置。本刊未独立重跑训练或评测。</p><div class="links"><span class="links-title">参考原文与研究资源：</span><ul>
+<li><span class="src src-primary">一手</span> <a href="https://huggingface.co/blog/harness-adapters-for-all" target="_blank" rel="noopener">研究原文：方法、基线与失败分析</a></li>
+<li><span class="src src-primary">一手</span> <a href="https://trl-lib-trl-recipes.static.hf.space/recipes/harness-adapters/Inkling-2-Mini/index.html" target="_blank" rel="noopener">Inkling 2 Mini 配方、数据与复现限制</a></li>
 </ul></div></div>
 </section>
 <section class="theme-block" id="t5"><div class="theme"><h2>🔍 主题 5 · 评测、安全与可解释性</h2><div class="scope"><b>覆盖：</b>评测方法 · 安全对齐 · 可解释性</div></div>
@@ -324,6 +323,6 @@
 <div class="closing"><div class="stats">
 <div class="stat"><span class="v">6</span><span class="l">主题</span></div>
 <div class="stat"><span class="v">1</span><span class="l">研究条目</span></div>
-<div class="stat"><span class="v">3</span><span class="l">一手引用</span></div>
+<div class="stat"><span class="v">2</span><span class="l">一手引用</span></div>
 <div class="stat"><span class="v">0</span><span class="l">二手引用</span></div>
 </div></div><footer>© 2026 AI Daily Brief · GPT 学术版</footer><deliver-assets></deliver-assets></div></body></html>
